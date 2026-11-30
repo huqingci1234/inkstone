@@ -1,9 +1,9 @@
 {
   "id": "/",
-  "name": "Inkstone",
-  "short_name": "Inkstone",
-  "description": "A private, self-hosted Markdown notebook.",
-  "lang": "en-US",
+  "name": "尤湖沿云文档",
+  "short_name": "尤湖沿云文档",
+  "description": "尤湖沿云文档：云端 Markdown 文档。",
+  "lang": "zh-CN",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
