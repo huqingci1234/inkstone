@@ -56,7 +56,7 @@ binding = "AI"
 crons = ["0 * * * *", "15,45 * * * *"]
 
 [vars]
-APP_NAME = "尤湖沿云文档"
+APP_NAME = "Youhuyan Cloud Docs"
 
 [observability]
 enabled = true
