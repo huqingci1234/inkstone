@@ -42,7 +42,7 @@ export const EN_US_MESSAGES = {
     "mobile.menu": "Menu",
     "mobile.back_to_account": "Back to Me",
     "app.boot_label": "Preparing your notebook…",
-    "app.document_title": "尤湖沿云文档",
+    "app.document_title": "Youhuyan Cloud Docs",
     "app.meta_description": "A private, self-hosted Markdown notebook built on Cloudflare.",
     "api.error.bad_request": "The request is invalid",
     "api.error.conflict": "This content was changed elsewhere. Refresh and try again",
@@ -262,7 +262,7 @@ export const EN_US_MESSAGES = {
     "common.password": "Password",
     "common.permanently_deleted_value0_notes": "Permanently deleted {value0} notes",
     "common.preview": "Preview",
-    "common.product_name": "尤湖沿云文档",
+    "common.product_name": "Youhuyan Cloud Docs",
     "common.quote": "Quote",
     "common.remove_from_favorites": "Remove from favorites",
     "common.restore": "Restore",
@@ -360,9 +360,9 @@ export const EN_US_MESSAGES = {
     "markdown.failure": "Failure",
     "markdown.front_matter_exceeds_the_64_kib_safety_limit": "Front Matter exceeds the 64 KiB safety limit",
     "markdown.info": "Info",
-    "markdown.inkstone_code_highlighting_failed_showing_plain_text": "[尤湖沿云文档] Code highlighting failed; showing plain text:",
-    "markdown.inkstone_diagram_rendering_failed_to_load": "[尤湖沿云文档] Diagram rendering failed to load:",
-    "markdown.inkstone_math_rendering_failed_to_load": "[尤湖沿云文档] Math rendering failed to load:",
+    "markdown.inkstone_code_highlighting_failed_showing_plain_text": "[Youhuyan Cloud Docs] Code highlighting failed; showing plain text:",
+    "markdown.inkstone_diagram_rendering_failed_to_load": "[Youhuyan Cloud Docs] Diagram rendering failed to load:",
+    "markdown.inkstone_math_rendering_failed_to_load": "[Youhuyan Cloud Docs] Math rendering failed to load:",
     "markdown.invalid_front_matter": "Invalid Front Matter",
     "markdown.invalid_yaml_check_indentation_quotes_and_duplicate_keys": "Invalid YAML; check indentation, quotes, and duplicate keys",
     "markdown.mark_complete": "Mark complete",
@@ -498,16 +498,16 @@ export const EN_US_MESSAGES = {
     "preview.untitled": "(untitled)",
     "pwa.app_installation": "Installed app",
     "pwa.install": "Install",
-    "pwa.install_description": "Open 尤湖沿云文档 in its own window and keep the app shell available offline.",
-    "pwa.install_inkstone": "Install 尤湖沿云文档",
+    "pwa.install_description": "Open Youhuyan Cloud Docs in its own window and keep the app shell available offline.",
+    "pwa.install_inkstone": "Install Youhuyan Cloud Docs",
     "pwa.installed": "Installed",
     "pwa.offline_ready": "All offline resources are ready",
-    "pwa.offline_ready_description": "Every 尤湖沿云文档 feature can now open on this device without a network connection.",
+    "pwa.offline_ready_description": "Every Youhuyan Cloud Docs feature can now open on this device without a network connection.",
     "pwa.complete_offline_access": "Complete offline access",
-    "pwa.complete_offline_preparing_description": "尤湖沿云文档 stays responsive while the remaining features download quietly in the background.",
+    "pwa.complete_offline_preparing_description": "Youhuyan Cloud Docs stays responsive while the remaining features download quietly in the background.",
     "pwa.complete_offline_ready": "All features ready",
     "pwa.complete_offline_ready_description": "Features you have not opened yet are also available offline.",
-    "pwa.complete_offline_retry_description": "Downloaded resources are kept. 尤湖沿云文档 will continue automatically when the connection returns.",
+    "pwa.complete_offline_retry_description": "Downloaded resources are kept. Youhuyan Cloud Docs will continue automatically when the connection returns.",
     "pwa.preparing_progress": "Preparing {completed}/{total}",
     "pwa.waiting_for_network": "Waiting to continue",
     "pwa.refresh_now": "Refresh now",
@@ -531,9 +531,9 @@ export const EN_US_MESSAGES = {
     "settings.remind_me_next_time": "Remind me next time",
     "settings.up_to_date": "This installation is up to date.",
     "settings.update_check_unavailable": "Temporarily unavailable",
-    "settings.update_dialog_description": "尤湖沿云文档 {version} is available. Open the official repository and manually sync your Fork.",
+    "settings.update_dialog_description": "Youhuyan Cloud Docs {version} is available. Open the official repository and manually sync your Fork.",
     "settings.update_dialog_title": "A new version is available",
-    "settings.update_manual_fork_hint": "尤湖沿云文档 never changes or deploys your Fork automatically. Review the official repository, then sync it manually.",
+    "settings.update_manual_fork_hint": "Youhuyan Cloud Docs never changes or deploys your Fork automatically. Review the official repository, then sync it manually.",
     "settings.accent_color": "Accent color",
     "settings.background_color": "Background",
     "settings.background_paper": "Warm paper",
@@ -577,7 +577,7 @@ export const EN_US_MESSAGES = {
     "settings.backup_failed": "Backup failed",
     "settings.backup_file_checksum_failed": "Backup file checksum failed: {value0}",
     "settings.backup_file_size_mismatch": "Backup file size does not match: {value0}",
-    "settings.backup_manifest_not_found": "No 尤湖沿云文档 Markdown backup manifest was found. Select the complete extracted backup folder containing manifest.json, COMPLETE, and notes.",
+    "settings.backup_manifest_not_found": "No Youhuyan Cloud Docs Markdown backup manifest was found. Select the complete extracted backup folder containing manifest.json, COMPLETE, and notes.",
     "settings.backup_manifest_invalid": "The completed snapshot has an invalid or unsupported manifest: {value0}",
     "settings.backup_missing_file": "The complete backup is missing a file: {value0}",
     "settings.backup_no_complete_snapshot": "This folder has no complete snapshot with a valid COMPLETE marker.",
@@ -682,7 +682,7 @@ export const EN_US_MESSAGES = {
     "settings.import_file": "Import file",
     "settings.includes_every_note_folder_tag_and_attachment_for_a_complete_restore_plu": "Downloads the same complete ZIP used by automatic backup. Extract very large backups and select the folder for bounded restore batches.",
     "settings.indent_width": "Indent width",
-    "settings.inkstone_import_reminder": "[尤湖沿云文档] Import reminder:",
+    "settings.inkstone_import_reminder": "[Youhuyan Cloud Docs] Import reminder:",
     "settings.interface_density": "Interface density",
     "settings.interface_language": "Interface language",
     "settings.joined": "Joined",
@@ -744,7 +744,7 @@ export const EN_US_MESSAGES = {
     "settings.mcp_copied": "Copied",
     "settings.mcp_copy": "Copy",
     "settings.mcp_disabled": "Disabled",
-    "settings.mcp_demo_desc": "This page mirrors a configured 尤湖沿云文档 server so you can inspect every MCP option. The endpoint, credentials, clients, and index statistics are examples; all MCP actions are disabled in the demo.",
+    "settings.mcp_demo_desc": "This page mirrors a configured Youhuyan Cloud Docs server so you can inspect every MCP option. The endpoint, credentials, clients, and index statistics are examples; all MCP actions are disabled in the demo.",
     "settings.mcp_demo_title": "Display-only MCP preview",
     "settings.mcp_enable": "Enable MCP",
     "settings.mcp_enable_desc": "Controls the remote MCP service for every account. Existing grants stop working while it is disabled.",
@@ -833,8 +833,8 @@ export const EN_US_MESSAGES = {
     "settings.registration_open": "Registration open",
     "settings.registration_status": "Registration status",
     "settings.region": "Region",
-    "settings.restore_backup_folder": "Restore 尤湖沿云文档 backup folder",
-    "settings.restore_backup_folder_description": "Select a folder extracted from the new ZIP, or a legacy backup root containing attachments and snapshots. 尤湖沿云文档 verifies COMPLETE and restores it in bounded batches.",
+    "settings.restore_backup_folder": "Restore Youhuyan Cloud Docs backup folder",
+    "settings.restore_backup_folder_description": "Select a folder extracted from the new ZIP, or a legacy backup root containing attachments and snapshots. Youhuyan Cloud Docs verifies COMPLETE and restores it in bounded batches.",
     "settings.reloaded_all_data": "Up to date",
     "settings.render_and_using_katex": "Display inline and block math",
     "settings.render_mermaid_code_blocks_into_flowcharts": "Display Mermaid code blocks as diagrams",
@@ -868,7 +868,7 @@ export const EN_US_MESSAGES = {
     "settings.store_backups_in_this_directory_or_leave_blank_to_use_the_root_directory": "Store backups in this directory, or leave blank to use the root directory",
     "settings.structured_note_data_without_attachment_binaries_download_zip_for_a_comp": "Structured note data without attachment binaries. Download ZIP for a complete backup",
     "settings.subdirectory": "subdirectory",
-    "settings.supports_md_txt_zip_and_inkstone_json_exports_for_matching_ids_the_newer": "Supports .md, .txt, .zip, and 尤湖沿云文档 .json exports. For matching IDs, the newer note wins.",
+    "settings.supports_md_txt_zip_and_inkstone_json_exports_for_matching_ids_the_newer": "Supports .md, .txt, .zip, and Youhuyan Cloud Docs .json exports. For matching IDs, the newer note wins.",
     "settings.sync": "Sync",
     "settings.sync_now": "Sync now",
     "settings.system": "System",
@@ -909,7 +909,7 @@ export const EN_US_MESSAGES = {
     "settings.totp_recovery_codes_copied": "Recovery codes copied",
     "settings.totp_recovery_codes_once": "Each code works once. Store them somewhere private; they will not be shown again.",
     "settings.totp_recovery_codes_replaced": "Recovery codes replaced",
-    "settings.totp_recovery_file_title": "尤湖沿云文档 two-step verification recovery codes",
+    "settings.totp_recovery_file_title": "Youhuyan Cloud Docs two-step verification recovery codes",
     "settings.totp_recovery_file_warning": "Keep these codes private. Each code can be used once to sign in or disable two-step verification.",
     "settings.totp_regenerate_description": "Replacing these codes immediately invalidates every previous recovery code. Confirm with your password and authenticator.",
     "settings.totp_save_recovery_codes": "Save these recovery codes now",
@@ -1162,13 +1162,13 @@ export const EN_US_MESSAGES = {
     "workspace.value0_unchanged_lines_hidden": "… {value0} unchanged lines hidden …",
     "workspace.will_appear_here": "will appear here.",
     "seed.welcome_note": `---
-title: Welcome to 尤湖沿云文档
-tags: [getting-started, 尤湖沿云文档]
+title: Welcome to Youhuyan Cloud Docs
+tags: [getting-started, Youhuyan Cloud Docs]
 aliases:
   - User guide
 ---
 
-# Welcome to 尤湖沿云文档
+# Welcome to Youhuyan Cloud Docs
 
 > [!TIP] Five things to know first
 > - This is your private Markdown notebook; note bodies always remain plain text.
@@ -1189,7 +1189,7 @@ Organize notes on the left. Choose live preview to edit content in place, split 
 - [ ] Click the title above this note and give it a name different from the body
 - [ ] Create a subfolder, then drag it into another folder or sibling position
 - [ ] Alt-click another note, or choose **Open to side**, to work with two notes at once
-- [ ] Install 尤湖沿云文档 as an offline-capable PWA under **Settings → About**
+- [ ] Install Youhuyan Cloud Docs as an offline-capable PWA under **Settings → About**
 - [ ] Open **Settings → MCP** to review private AI connections and permissions
 - [ ] Add a backup target under **Settings → Backup**
 - [ ] Create a password-protected share for a note
@@ -1243,10 +1243,10 @@ Under **Settings → MCP**, the owner can enable the remote MCP service and each
 - Full MCP clients such as Codex and Claude Code authorize through OAuth 2.1 with PKCE. You can revoke one client or every grant at any time.
 - Scripts and minimal clients without OAuth can use an \`ink_...\` API key. A key is shown once, stored only as a hash, and can be revoked at any time.
 - MCP can search, read bounded ranges, inspect outlines/folders/tags/links, and—with explicit permission—safely create, edit, organize, trash, or restore notes. Permanent purge is never exposed.
-- With Workers AI configured, 尤湖沿云文档 builds a per-account semantic index and combines semantic and keyword results. The index can be rebuilt or cleared, and content changes are indexed in the background.
+- With Workers AI configured, Youhuyan Cloud Docs builds a per-account semantic index and combines semantic and keyword results. The index can be rebuilt or cleared, and content changes are indexed in the background.
 
 > [!WARNING] Check an external AI client's privacy policy before connecting
-> 尤湖沿云文档 isolates accounts and enforces permissions, but content an authorized client actually reads is then processed by that client.
+> Youhuyan Cloud Docs isolates accounts and enforces permissions, but content an authorized client actually reads is then processed by that client.
 
 ## Markdown quick reference
 
@@ -1269,11 +1269,11 @@ Under each example title, the **rendered result** is on the left and the **copya
 ~~~~
 
 ~~~~md-example title="Image"
-![尤湖沿云文档 project logo](/inkstone-logo.svg "尤湖沿云文档 project logo")
+![Youhuyan Cloud Docs project logo](/inkstone-logo.svg "Youhuyan Cloud Docs project logo")
 ~~~~
 
 ~~~~md-example title="Wiki links"
-[[My first note|Open or create a note]] · [[Welcome to 尤湖沿云文档#Markdown quick reference|Jump to this section]]
+[[My first note|Open or create a note]] · [[Welcome to Youhuyan Cloud Docs#Markdown quick reference|Jump to this section]]
 ~~~~
 
 ~~~~md-example title="Block ID and reference"
@@ -1343,7 +1343,7 @@ This is the second tab panel.
 
 ~~~~md-example title="Code block with a title, line numbers, and highlighting"
 \`\`\`ts title="hello.ts" line-numbers {2}
-const name = '尤湖沿云文档'
+const name = 'Youhuyan Cloud Docs'
 console.log(\`Hello, \${name}!\`)
 \`\`\`
 ~~~~
@@ -1361,7 +1361,7 @@ Add several WebDAV/S3 destinations and a schedule under **Settings → Backup**.
 
 ## You are ready
 
-Press \`Ctrl + ,\` to change the interface language, theme, typography, editor, sync, or backup settings. You now know everything needed to use 尤湖沿云文档. Keep this note as a reference or delete it and start writing. #getting-started
+Press \`Ctrl + ,\` to change the interface language, theme, typography, editor, sync, or backup settings. You now know everything needed to use Youhuyan Cloud Docs. Keep this note as a reference or delete it and start writing. #getting-started
 `,
 } as const;
 export type MessageKey = keyof typeof EN_US_MESSAGES;
