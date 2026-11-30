@@ -35,10 +35,6 @@ id = "f3052a2a40744f7896712ee9b1dd9c4d"
 binding = "OAUTH_KV"
 id = "31e57e599439454783e3c92afa5f7007"
 
-[[migrations]]
-tag = "v1"
-new_sqlite_classes = ["SyncHub", "CredentialVault"]
-
 [[durable_objects.bindings]]
 name = "SYNC_HUB"
 class_name = "SyncHub"
