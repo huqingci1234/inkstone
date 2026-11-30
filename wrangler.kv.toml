@@ -29,7 +29,7 @@ database_id = "7afdc98c-1d40-4d09-a131-9922caa81db8"
 
 [[kv_namespaces]]
 binding = "FILES_KV"
-id = "31e57e599439454783e3c92afa5f7007"
+id = "f3052a2a40744f7896712ee9b1dd9c4d"
 
 [[kv_namespaces]]
 binding = "OAUTH_KV"
