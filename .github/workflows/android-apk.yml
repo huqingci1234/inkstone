@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'android/**'
+      - 'src/client/**'
       - '.github/workflows/android-apk.yml'
 permissions:
   contents: read
