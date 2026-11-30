@@ -4,7 +4,7 @@
   "version": "0.8.0",
   "license": "LGPL-3.0-only",
   "type": "module",
-  "description": "尤湖沿云文档：基于 Cloudflare Workers 的自托管 Markdown 云文档应用。",
+  "description": "Youhuyan Cloud Docs：基于 Cloudflare Workers 的自托管 Markdown 云文档应用。",
   "homepage": "https://github.com/huqingci1234/inkstone#readme",
   "repository": {
     "type": "git",
