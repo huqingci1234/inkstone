@@ -1,32 +1,45 @@
 package com.youhuyan.clouddocs;
 
 import android.app.Activity;
+import android.app.DownloadManager;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.os.Environment;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.view.Gravity;
 import android.view.View;
-import android.view.Window;
 import android.view.WindowManager;
 import android.webkit.CookieManager;
+import android.webkit.DownloadListener;
+import android.webkit.URLUtil;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.WebSettings;
+import android.webkit.SslErrorHandler;
+import android.net.http.SslError;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient.FileChooserParams;
+import android.widget.Toast;
 
 public class MainActivity extends Activity {
     private static final String APP_URL = "https://youhuyan-cloud-docs.89181207.workers.dev/";
+    private static final int FILE_CHOOSER_REQUEST = 4102;
     private WebView webView;
     private FrameLayout root;
     private LinearLayout loadingPanel;
     private LinearLayout errorPanel;
     private ProgressBar progressBar;
+    private ValueCallback<Uri[]> fileCallback;
     private boolean pageLoaded = false;
 
     @Override public void onCreate(Bundle state) {
@@ -36,14 +49,12 @@ public class MainActivity extends Activity {
         getWindow().setNavigationBarColor(Color.rgb(7, 45, 120));
         buildScreen();
         configureWebView();
-        if (state == null) webView.loadUrl(APP_URL);
-        else if (webView.restoreState(state) == null) webView.loadUrl(APP_URL);
+        if (state == null || webView.restoreState(state) == null) webView.loadUrl(APP_URL);
     }
 
     private void buildScreen() {
         root = new FrameLayout(this);
         root.setBackgroundColor(Color.WHITE);
-
         webView = new WebView(this);
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         root.addView(webView, new FrameLayout.LayoutParams(-1, -1));
@@ -51,16 +62,13 @@ public class MainActivity extends Activity {
         progressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         progressBar.setMax(100);
         progressBar.setProgressTintList(android.content.res.ColorStateList.valueOf(Color.rgb(20, 132, 255)));
-        FrameLayout.LayoutParams progressParams = new FrameLayout.LayoutParams(-1, 4, Gravity.TOP);
-        root.addView(progressBar, progressParams);
+        root.addView(progressBar, new FrameLayout.LayoutParams(-1, 4, Gravity.TOP));
 
         loadingPanel = makeMessagePanel("☁", "尤湖沿云文档", "正在安全连接云端…", false);
         root.addView(loadingPanel, new FrameLayout.LayoutParams(-1, -1));
-
         errorPanel = makeMessagePanel("网络连接失败", "暂时无法打开云文档", "请检查网络后重试", true);
         errorPanel.setVisibility(View.GONE);
         root.addView(errorPanel, new FrameLayout.LayoutParams(-1, -1));
-
         setContentView(root);
     }
 
@@ -132,10 +140,24 @@ public class MainActivity extends Activity {
         s.setBuiltInZoomControls(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setJavaScriptCanOpenWindowsAutomatically(false);
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(true);
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true);
 
         webView.setWebViewClient(new WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                Uri uri = request.getUrl();
+                String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase();
+                if ("http".equals(scheme) || "https".equals(scheme)) return false;
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, uri));
+                } catch (ActivityNotFoundException e) {
+                    Toast.makeText(MainActivity.this, "没有可打开此链接的应用", Toast.LENGTH_SHORT).show();
+                }
+                return true;
+            }
+
             @Override public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) {
                 pageLoaded = false;
                 errorPanel.setVisibility(View.GONE);
@@ -157,12 +179,52 @@ public class MainActivity extends Activity {
             @Override public void onReceivedHttpError(WebView view, WebResourceRequest request, android.webkit.WebResourceResponse response) {
                 if (request.isForMainFrame() && response.getStatusCode() >= 500) showConnectionError();
             }
+
+            @Override public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
+                handler.cancel();
+                showConnectionError();
+            }
         });
 
         webView.setWebChromeClient(new WebChromeClient() {
             @Override public void onProgressChanged(WebView view, int newProgress) {
                 progressBar.setProgress(newProgress);
                 if (newProgress >= 100) progressBar.setVisibility(View.GONE);
+            }
+
+            @Override public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                if (fileCallback != null) fileCallback.onReceiveValue(null);
+                fileCallback = callback;
+                Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                intent.setType("*/*");
+                try {
+                    startActivityForResult(intent, FILE_CHOOSER_REQUEST);
+                } catch (ActivityNotFoundException e) {
+                    fileCallback = null;
+                    callback.onReceiveValue(null);
+                    Toast.makeText(MainActivity.this, "无法打开文件选择器", Toast.LENGTH_SHORT).show();
+                }
+                return true;
+            }
+        });
+
+        webView.setDownloadListener((url, userAgent, contentDisposition, mimeType, contentLength) -> {
+            try {
+                DownloadManager.Request request = new DownloadManager.Request(Uri.parse(url));
+                request.setMimeType(mimeType);
+                String cookie = CookieManager.getInstance().getCookie(url);
+                if (cookie != null) request.addRequestHeader("Cookie", cookie);
+                if (userAgent != null) request.addRequestHeader("User-Agent", userAgent);
+                request.setTitle(URLUtil.guessFileName(url, contentDisposition, mimeType));
+                request.setDescription("正在下载文件");
+                request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS,
+                    URLUtil.guessFileName(url, contentDisposition, mimeType));
+                ((DownloadManager) getSystemService(DOWNLOAD_SERVICE)).enqueue(request);
+                Toast.makeText(this, "已开始下载，可在通知栏查看进度", Toast.LENGTH_SHORT).show();
+            } catch (Exception e) {
+                Toast.makeText(this, "下载失败，请重试", Toast.LENGTH_SHORT).show();
             }
         });
     }
@@ -172,6 +234,16 @@ public class MainActivity extends Activity {
             loadingPanel.setVisibility(View.GONE);
             progressBar.setVisibility(View.GONE);
             errorPanel.setVisibility(View.VISIBLE);
+        }
+    }
+
+    @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == FILE_CHOOSER_REQUEST && fileCallback != null) {
+            Uri[] result = resultCode == RESULT_OK && data != null && data.getData() != null
+                ? new Uri[]{data.getData()} : null;
+            fileCallback.onReceiveValue(result);
+            fileCallback = null;
         }
     }
 
@@ -186,8 +258,10 @@ public class MainActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        if (fileCallback != null) fileCallback.onReceiveValue(null);
         if (webView != null) {
             webView.stopLoading();
+            webView.setDownloadListener(null);
             webView.setWebChromeClient(null);
             webView.setWebViewClient(null);
             webView.destroy();
