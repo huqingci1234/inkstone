@@ -1,17 +1,17 @@
 {
-  "name": "inkstone",
+  "name": "youhuyan-cloud-docs",
   "private": true,
   "version": "0.8.0",
   "license": "LGPL-3.0-only",
   "type": "module",
-  "description": "Inkstone is a self-hosted Markdown notebook that runs entirely on Cloudflare Workers.",
-  "homepage": "https://github.com/shuaiplus/inkstone#readme",
+  "description": "尤湖沿云文档：基于 Cloudflare Workers 的自托管 Markdown 云文档应用。",
+  "homepage": "https://github.com/huqingci1234/inkstone#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/shuaiplus/inkstone.git"
+    "url": "git+https://github.com/huqingci1234/inkstone.git"
   },
   "bugs": {
-    "url": "https://github.com/shuaiplus/inkstone/issues"
+    "url": "https://github.com/huqingci1234/inkstone/issues"
   },
   "engines": {
     "node": "^24.15.0"
