@@ -182,8 +182,8 @@ export function SharePage({ slug }: {
         document.documentElement.dataset.theme = next ? 'dark' : 'light';
     };
     const stats = note ? countText(note.content) : null;
-    return (<div className="h-full overflow-y-auto overscroll-contain bg-[var(--bg-base)]">
-      <header className="sticky top-0 z-10 border-b border-[var(--border-subtle)] bg-[var(--bg-base)]/85 pt-[env(safe-area-inset-top)] backdrop-blur">
+    return (<div className="relative h-full overflow-y-auto overscroll-contain bg-[var(--bg-base)]">
+      {note && <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-30 grid grid-cols-2 sm:grid-cols-3 gap-10 overflow-hidden select-none">{Array.from({ length: 18 }, (_, i) => <span key={i} className="flex items-center justify-center text-[13px] font-semibold tracking-widest text-slate-500/15" style={{ transform: `rotate(-25deg)` }}>尤湖沿科技 · ChatGPT AI 辅助开发</span>)}</div>}\n      <header className="sticky top-0 z-10 border-b border-[var(--border-subtle)] bg-[var(--bg-base)]/85 pt-[env(safe-area-inset-top)] backdrop-blur">
         <div className="mx-auto flex h-12 max-w-[860px] items-center gap-3 px-4 md:px-5">
           <span className="flex items-center gap-1.5 text-[var(--accent)]">
             <Logo size={15}/>
@@ -220,7 +220,7 @@ export function SharePage({ slug }: {
           </div>) : error ? (<div className="mx-auto max-w-[380px] pt-[18vh] text-center">
             <h1 className="text-[16px] font-semibold text-[var(--text-primary)]">{t("share.content_unavailable")}</h1>
             <p role="alert" className="mt-2 text-[13px] leading-relaxed text-[var(--text-tertiary)]">{error}</p>
-          </div>) : note ? (<article className="pt-7 md:pt-10">
+          </div>) : note ? (<article className="pt-7 md:pt-10" onCopy={(event) => event.preventDefault()} onCut={(event) => event.preventDefault()} onContextMenu={(event) => event.preventDefault()} onKeyDown={(event) => { if ((event.ctrlKey || event.metaKey) && ["c", "x", "a"].includes(event.key.toLowerCase())) event.preventDefault(); }} style={{ userSelect: "none", WebkitUserSelect: "none" }}>
             <header className="mb-6 md:mb-8">
               <h1 className="text-[26px] leading-[1.25] font-bold tracking-[-0.03em] text-[var(--text-primary)] md:text-[30px]">
                 {note.title || t("common.untitled_note")}
@@ -245,7 +245,7 @@ export function SharePage({ slug }: {
 
             <footer className="mt-16 border-t border-[var(--border-subtle)] pt-6 text-center">
               <a href="/" className="inline-flex items-center gap-1.5 text-[11.5px] text-[var(--text-quaternary)] transition-colors hover:text-[var(--accent)]">
-                <Logo size={12}/>{t("share.shared_via_site", { site: note.site.name })}</a>
+                <Logo size={12}/>尤湖沿科技开发 · ChatGPT AI 辅助开发</a>
             </footer>
           </article>) : null}
       </main>
@@ -254,7 +254,7 @@ export function SharePage({ slug }: {
 function addShareAccess(html: string, slug: string): string {
     const template = document.createElement('template');
     template.innerHTML = html;
-    for (const embed of template.content.querySelectorAll<HTMLElement>('.note-embed[data-embed-target]')) {
+    for (const button of template.content.querySelectorAll<HTMLElement>("[data-copy]")) button.remove();\n    for (const embed of template.content.querySelectorAll<HTMLElement>('.note-embed[data-embed-target]')) {
         embed.removeAttribute('data-embed-target');
         embed.classList.remove('loading');
         embed.classList.add('error');
