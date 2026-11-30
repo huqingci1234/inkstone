@@ -1,4 +1,4 @@
-name = "inkstone"
+name = "youhuyan-cloud-docs"
 main = "src/worker/index.ts"
 compatibility_date = "2026-05-01"
 compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
@@ -56,7 +56,7 @@ binding = "AI"
 crons = ["0 * * * *", "15,45 * * * *"]
 
 [vars]
-APP_NAME = "Inkstone"
+APP_NAME = "尤湖沿云文档"
 
 [observability]
 enabled = true
