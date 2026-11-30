@@ -34,10 +34,6 @@ bucket_name = "inkstone-files"
 [[kv_namespaces]]
 binding = "OAUTH_KV"
 
-[[migrations]]
-tag = "v1"
-new_sqlite_classes = ["SyncHub", "CredentialVault"]
-
 [[durable_objects.bindings]]
 name = "SYNC_HUB"
 class_name = "SyncHub"
