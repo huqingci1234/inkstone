@@ -1,4 +1,4 @@
-name = "inkstone"
+name = "youhuyan-cloud-docs"
 main = "src/worker/index.ts"
 compatibility_date = "2026-05-01"
 compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
@@ -24,13 +24,20 @@ run_worker_first = [
 
 [[d1_databases]]
 binding = "DB"
-database_name = "inkstone-db"
+database_name = "youhuyan-cloud-docs"
+database_id = "7afdc98c-1d40-4d09-a131-9922caa81db8"
 
 [[kv_namespaces]]
 binding = "FILES_KV"
+id = "31e57e599439454783e3c92afa5f7007"
 
 [[kv_namespaces]]
 binding = "OAUTH_KV"
+id = "31e57e599439454783e3c92afa5f7007"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SyncHub", "CredentialVault"]
 
 [[durable_objects.bindings]]
 name = "SYNC_HUB"
@@ -52,7 +59,7 @@ storage = "sqlite"
 crons = ["0 * * * *", "15,45 * * * *"]
 
 [vars]
-APP_NAME = "Inkstone"
+APP_NAME = "Youhuyan Cloud Docs"
 
 [observability]
 enabled = true
