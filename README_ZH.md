@@ -45,7 +45,7 @@
 | 组件 | 用途 |
 | --- | --- |
 | Cloudflare D1 | 账号、笔记、文件夹、标签、设置、版本、分享、关键词索引、按账号隔离的 AI 向量和后台索引队列 |
-| Cloudflare R2 或 Workers KV | 通过 `FILES` 或 `FILES_KV` 绑定存放附件及上传头像的二进制 |
+| Cloudflare Workers KV（当前部署配置）或 R2 | 通过 `FILES` 或 `FILES_KV` 绑定存放附件及上传头像的二进制 |
 | Workers KV `OAUTH_KV` | OAuth 客户端注册、授权码、访问令牌、刷新令牌和授权记录；不存放笔记正文 |
 | Workers AI `AI` 绑定 | 可选生成语义搜索向量；未配置时继续使用关键词搜索 |
 | 浏览器 IndexedDB | 本地缓存与尚未上传的离线写入 |
@@ -55,11 +55,10 @@
 
 ## 部署教程
 
-1. Fork 尤湖沿云文档 仓库到自己的 GitHub 账号
+1. 使用你自己的 GitHub 仓库 `huqingci1234/inkstone`
 2. 进入 [Cloudflare Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages/create)
 3. 选择 Continue with GitHub 并选择你的仓库
-4. 使用 R2 时，构建命令填 `npm run build`，部署命令填 `npm run deploy`
-   - 如果你打算用 KV 模式，把部署命令改成 `npm run deploy:kv`
+4. 当前部署使用 Workers KV 存储附件，构建命令填 `npm run build:kv`，部署命令填 `npx wrangler deploy --config dist/youhuyan_cloud_docs/wrangler.json`
 5. 等部署完成后，打开生成的 Workers 域名
 
 现有数据库会通过带版本号、可重复安全执行的迁移自动升级。自托管实例更新前仍建议保留一份最新备份；发现新的稳定版本时，只有站长会收到专门的更新提醒，不会打扰普通成员。
