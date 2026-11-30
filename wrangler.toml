@@ -24,7 +24,8 @@ run_worker_first = [
 
 [[d1_databases]]
 binding = "DB"
-database_name = "inkstone-db"
+database_name = "youhuyan-cloud-docs"
+database_id = "7afdc98c-1d40-4d09-a131-9922caa81db8"
 
 [[r2_buckets]]
 binding = "FILES"
