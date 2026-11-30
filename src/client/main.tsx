@@ -7,6 +7,15 @@ import { installViewportSizing } from './lib/viewport'
 
 installViewportSizing()
 
+// Register the generated offline shell so Android browsers can install the app.
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    void navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch((error) => {
+      console.error('Youhuyan Cloud Docs service worker registration failed:', error)
+    })
+  }, { once: true })
+}
+
 async function start(): Promise<void> {
   if (import.meta.env.MODE === 'demo') {
     localStorage.removeItem(UI_STORAGE_KEY)
