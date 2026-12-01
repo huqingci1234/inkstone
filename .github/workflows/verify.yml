@@ -27,8 +27,12 @@ jobs:
         run: npm run i18n:check
       - name: Run unit tests
         run: npm run test:unit
-      - name: Type-check and build
+      - name: Type-check and build Worker
         run: npm run build:kv
+      - name: Check Pages proxy function syntax
+        run: node --check 'functions/[[path]].js'
+      - name: Build Cloudflare Pages proxy site
+        run: CLOUDFLARE_PAGES=true npm run build
       - name: Upload web build
         uses: actions/upload-artifact@v4
         with:

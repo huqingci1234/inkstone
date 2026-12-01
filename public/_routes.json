@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "include": [
+    "/api",
+    "/api/*",
+    "/s",
+    "/s/*",
+    "/authorize",
+    "/authorize/*",
+    "/oauth/*",
+    "/mcp",
+    "/mcp/*",
+    "/.well-known/*"
+  ],
+  "exclude": []
+}
