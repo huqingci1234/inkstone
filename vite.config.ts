@@ -70,8 +70,8 @@ const config: UserConfigFnPromise = async ({ mode, command }) => ({
     react(),
     katexWoff2Only(),
     tailwindcss(),
-    ...(process.env.GITHUB_PAGES === 'true' ? [] : [inkstonePwa()]),
-    ...(mode === 'demo' || process.env.GITHUB_PAGES === 'true'
+    ...(process.env.GITHUB_PAGES === 'true' || process.env.CLOUDFLARE_PAGES === 'true' ? [] : [inkstonePwa()]),
+    ...(mode === 'demo' || process.env.GITHUB_PAGES === 'true' || process.env.CLOUDFLARE_PAGES === 'true'
       ? []
       : [
           (await import('@cloudflare/vite-plugin')).cloudflare({
@@ -103,7 +103,7 @@ const config: UserConfigFnPromise = async ({ mode, command }) => ({
   },
 
   build: {
-    ...(process.env.GITHUB_PAGES === 'true'
+    ...(process.env.GITHUB_PAGES === 'true' || process.env.CLOUDFLARE_PAGES === 'true'
       ? { outDir: 'dist/client' }
       : mode === 'demo'
         ? { outDir: 'dist/demo' }
