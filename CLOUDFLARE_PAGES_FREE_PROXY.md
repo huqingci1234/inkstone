@@ -10,7 +10,8 @@ Create a **separate** Pages project from this repository; do not change the exis
 - Build command: `npm ci && CLOUDFLARE_PAGES=true npm run build`
 - Build output directory: `dist/client`
 - Root directory: repository root
-- Environment variable (Production and Preview): `API_ORIGIN=https://youhuyan-cloud-docs.89181207.workers.dev`
+
+No environment variable is required for the first test. The Pages Function uses the existing Worker URL as its default upstream. If the upstream URL ever changes, you may optionally set `API_ORIGIN` to override it.
 
 Cloudflare Pages Functions are discovered from the repository's `functions/` directory. The generated `public/_routes.json` limits function execution to API/auth/share/OAuth paths; static files are served directly.
 
