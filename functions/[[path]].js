@@ -15,7 +15,8 @@ export async function onRequest({ request, env, next }) {
   const incoming = new URL(request.url)
   if (!shouldProxy(incoming.pathname)) return next()
 
-  const apiOrigin = (env.API_ORIGIN || DEFAULT_API_ORIGIN).replace(/\\/+$/, '')
+  let apiOrigin = env.API_ORIGIN || DEFAULT_API_ORIGIN
+  while (apiOrigin.endsWith('/')) apiOrigin = apiOrigin.slice(0, -1)
   const upstreamUrl = new URL(incoming.pathname + incoming.search, apiOrigin)
   const headers = new Headers(request.headers)
   headers.delete('host')
