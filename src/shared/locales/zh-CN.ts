@@ -1003,6 +1003,8 @@ export const ZH_CN_MESSAGES = {
     "share.unchanged": "••••••（不变）",
     "share.update_settings": "更新设置",
     "share.view_content": "查看内容",
+    "share.brand_watermark": "尤湖沿科技 · ChatGPT AI 辅助开发",
+    "share.brand_footer": "尤湖沿科技开发 · ChatGPT AI 辅助开发",
     "share.visits": "次访问",
     "shell.add_to_remove_from_favorites": "收藏 / 取消收藏",
     "shell.collapse_expand_list": "折叠 / 展开列表",
