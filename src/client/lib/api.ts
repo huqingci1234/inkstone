@@ -41,6 +41,10 @@ import { publishBroadcast } from './db'
 import { getLocale, t, translateApiError } from './i18n'
 
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\\/+$/, '')
+const apiUrl = (path: string) => API_BASE_URL ? `${API_BASE_URL}${path}` : path
+const apiCredentials: RequestCredentials = API_BASE_URL ? 'include' : 'same-origin'
+
 export const CLIENT_ID =
   typeof crypto !== 'undefined' && 'randomUUID' in crypto
     ? crypto.randomUUID()
@@ -110,12 +114,12 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   }
 
   try {
-    const response = await fetch(path, {
+    const response = await fetch(apiUrl(path), {
       method,
       headers,
       body: payload,
       signal: timeoutController?.signal ?? signal,
-      credentials: 'same-origin',
+      credentials: apiCredentials,
     })
 
     const notifyOtherTabs = method !== 'GET' && shouldNotifyOtherTabs(path)
@@ -177,7 +181,7 @@ function isJsonResponse(response: Response): boolean {
 async function fetchDownload(path: string, fallbackName: string): Promise<{ response: Response; filename: string }> {
   let response: Response
   try {
-    response = await fetch(path, {
+    response = await fetch(apiUrl(path), {
       headers: {
         [CLIENT_HEADER]: '1',
         'X-Inkstone-Origin': CLIENT_ID,
