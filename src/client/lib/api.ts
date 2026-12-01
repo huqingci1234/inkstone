@@ -41,7 +41,7 @@ import { publishBroadcast } from './db'
 import { getLocale, t, translateApiError } from './i18n'
 
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\\/+$/, '')
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '')
 const apiUrl = (path: string) => API_BASE_URL ? `${API_BASE_URL}${path}` : path
 const apiCredentials: RequestCredentials = API_BASE_URL ? 'include' : 'same-origin'
 
