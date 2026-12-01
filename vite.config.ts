@@ -103,7 +103,11 @@ const config: UserConfigFnPromise = async ({ mode, command }) => ({
   },
 
   build: {
-    ...(mode === 'demo' ? { outDir: 'dist/demo' } : {}),
+    ...(process.env.GITHUB_PAGES === 'true'
+      ? { outDir: 'dist/client' }
+      : mode === 'demo'
+        ? { outDir: 'dist/demo' }
+        : {}),
     target: 'esnext',
     sourcemap: false,
     chunkSizeWarningLimit: 250,
