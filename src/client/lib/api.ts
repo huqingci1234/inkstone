@@ -187,7 +187,7 @@ async function fetchDownload(path: string, fallbackName: string): Promise<{ resp
         'X-Inkstone-Origin': CLIENT_ID,
         'Accept-Language': getLocale(),
       },
-      credentials: 'same-origin',
+      credentials: apiCredentials,
     })
   } catch {
     throw new ApiError(0, 'offline', t("api.no_network_connection"))
