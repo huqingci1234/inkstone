@@ -50,6 +50,20 @@ export function createApp() {
   })
 
 
+  app.use('/api/*', async (c, next) => {
+    const origin = c.req.header('Origin')
+    const allowedOrigin = 'https://huqingci1234.github.io'
+    if (origin === allowedOrigin) {
+      c.header('Access-Control-Allow-Origin', allowedOrigin)
+      c.header('Access-Control-Allow-Credentials', 'true')
+      c.header('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS')
+      c.header('Access-Control-Allow-Headers', 'Content-Type, X-Inkstone-Client, X-Inkstone-Origin, Accept-Language')
+      c.header('Vary', 'Origin')
+      if (c.req.method === 'OPTIONS') return c.body(null, 204)
+    }
+    await next()
+  })
+
   app.use('/api/*', requireClientHeader)
   app.use('/api/*', async (c, next) => {
     c.set('database', await initializeDatabase(c.env))
