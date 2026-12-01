@@ -64,12 +64,14 @@ const getVendorChunkName = (id: string) => {
 }
 
 const config: UserConfigFnPromise = async ({ mode, command }) => ({
+  base: process.env.GITHUB_PAGES === 'true' ? '/inkstone/' : '/',
+
   plugins: [
     react(),
     katexWoff2Only(),
     tailwindcss(),
-    inkstonePwa(),
-    ...(mode === 'demo'
+    ...(process.env.GITHUB_PAGES === 'true' ? [] : [inkstonePwa()]),
+    ...(mode === 'demo' || process.env.GITHUB_PAGES === 'true'
       ? []
       : [
           (await import('@cloudflare/vite-plugin')).cloudflare({
