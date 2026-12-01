@@ -183,7 +183,7 @@ export function SharePage({ slug }: {
     };
     const stats = note ? countText(note.content) : null;
     return (<div className="relative h-full overflow-y-auto overscroll-contain bg-[var(--bg-base)]">
-      {note && <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-30 grid grid-cols-2 sm:grid-cols-3 gap-10 overflow-hidden select-none">{Array.from({ length: 18 }, (_, i) => <span key={i} className="flex items-center justify-center text-[13px] font-semibold tracking-widest text-slate-500/15" style={{ transform: `rotate(-25deg)` }}>{'尤湖沿科技 · ChatGPT AI 辅助开发'}</span>)}</div>}
+      {note && <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-30 grid grid-cols-2 sm:grid-cols-3 gap-10 overflow-hidden select-none">{Array.from({ length: 18 }, (_, i) => <span key={i} className="flex items-center justify-center text-[13px] font-semibold tracking-widest text-slate-500/15" style={{ transform: `rotate(-25deg)` }}>{t('share.brand_watermark')}</span>)}</div>}
       <header className="sticky top-0 z-10 border-b border-[var(--border-subtle)] bg-[var(--bg-base)]/85 pt-[env(safe-area-inset-top)] backdrop-blur">
         <div className="mx-auto flex h-12 max-w-[860px] items-center gap-3 px-4 md:px-5">
           <span className="flex items-center gap-1.5 text-[var(--accent)]">
@@ -246,7 +246,7 @@ export function SharePage({ slug }: {
 
             <footer className="mt-16 border-t border-[var(--border-subtle)] pt-6 text-center">
               <a href="/" className="inline-flex items-center gap-1.5 text-[11.5px] text-[var(--text-quaternary)] transition-colors hover:text-[var(--accent)]">
-                <Logo size={12}/>{'尤湖沿科技开发 · ChatGPT AI 辅助开发'}</a>
+                <Logo size={12}/>{t('share.brand_footer')}</a>
             </footer>
           </article>) : null}
       </main>
