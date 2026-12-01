@@ -1002,6 +1002,8 @@ export const EN_US_MESSAGES = {
     "share.unchanged": "•••••• (unchanged)",
     "share.update_settings": "Update settings",
     "share.view_content": "View content",
+    "share.brand_watermark": "Youhuyan Technology · Built with ChatGPT AI",
+    "share.brand_footer": "Youhuyan Technology · Developed with ChatGPT AI",
     "share.visits": " visits",
     "shell.add_to_remove_from_favorites": "Add to / remove from favorites",
     "shell.collapse_expand_list": "Collapse/expand list",
