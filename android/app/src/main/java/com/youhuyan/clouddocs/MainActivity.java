@@ -32,7 +32,7 @@ import android.webkit.WebChromeClient.FileChooserParams;
 import android.widget.Toast;
 
 public class MainActivity extends Activity {
-    private static final String APP_URL = "https://youhuyan-cloud-docs.89181207.workers.dev/";
+    private static final String APP_URL = "https://huqingci1234.github.io/inkstone/";
     private static final int FILE_CHOOSER_REQUEST = 4102;
     private WebView webView;
     private FrameLayout root;
