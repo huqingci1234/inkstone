@@ -255,7 +255,8 @@ export function SharePage({ slug }: {
 function addShareAccess(html: string, slug: string): string {
     const template = document.createElement('template');
     template.innerHTML = html;
-    for (const button of template.content.querySelectorAll<HTMLElement>("[data-copy]")) button.remove();\n    for (const embed of template.content.querySelectorAll<HTMLElement>('.note-embed[data-embed-target]')) {
+    for (const button of template.content.querySelectorAll<HTMLElement>("[data-copy]")) button.remove();
+    for (const embed of template.content.querySelectorAll<HTMLElement>('.note-embed[data-embed-target]')) {
         embed.removeAttribute('data-embed-target');
         embed.classList.remove('loading');
         embed.classList.add('error');
