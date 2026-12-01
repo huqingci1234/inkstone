@@ -118,13 +118,13 @@ export const requireClientHeader = createMiddleware<AppBindings>(async (c, next)
   await next()
 })
 
-export function sessionCookieString(requestUrl: string, token: string): string {
+export function sessionCookieString(requestUrl: string, token: string, crossSite = false): string {
   const secure = new URL(requestUrl).protocol === 'https:'
   const parts = [
     `${secure ? SESSION_COOKIE : LEGACY_SESSION_COOKIE}=${token}`,
     'Path=/',
     'HttpOnly',
-    'SameSite=Lax',
+    `SameSite=${crossSite ? 'None' : 'Lax'}`,
     `Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}`,
   ]
   if (secure) parts.push('Secure')
@@ -132,7 +132,8 @@ export function sessionCookieString(requestUrl: string, token: string): string {
 }
 
 export function writeSessionCookie(c: Context<AppBindings>, token: string): void {
-  c.header('Set-Cookie', sessionCookieString(c.req.url, token), { append: true })
+  const crossSite = c.req.header('Origin') === 'https://huqingci1234.github.io'
+  c.header('Set-Cookie', sessionCookieString(c.req.url, token, crossSite), { append: true })
 }
 
 export function clearSessionCookie(c: Context<AppBindings>): void {
